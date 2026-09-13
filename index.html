@@ -1,50 +1,577 @@
 <!DOCTYPE html>
-<html lang='en'>
+<html lang="en">
 <head>
-  <meta charset='utf-8'>
-  <title>Tharinda Rajapaksha</title>
-  <meta content='Tharinda Rajapaksha Portfolio' name='description'>
-  <meta content='Tharinda Rajapaksha' name='author'>
-  <meta content='width=device-width, initial-scale=1, maximum-scale=1' name='viewport'>
-  <link href='bootstrap/css/bootstrap.min.css' rel='stylesheet'>
-  <link href='css/base.css' rel='stylesheet'>
-  <link href='css/main.css' rel='stylesheet'>
-  <link href='css/vendor.css' rel='stylesheet'>
-  <script src='bootstrap/js/bootstrap.min.js'></script>
-  <script src='js/modernizr.js'></script>
-  <script src='js/pace.min.js'></script>
-  <link href='favicon.svg' rel='icon' type='image/svg'>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tharinda Rajapaksha — Lead Software Engineer</title>
+<meta name="description" content="Tharinda Rajapaksha — Lead Software Engineer. I build reliable software and lead the teams that ship it.">
+<meta name="author" content="Tharinda Rajapaksha">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tharinda Rajapaksha — Lead Software Engineer">
+<meta property="og:description" content="I build reliable software and lead the teams that ship it.">
+<meta property="og:url" content="https://tharindanimnajith.github.io">
+<meta name="twitter:card" content="summary">
+<style>
+  /* ============================================================
+     PALETTE — light is the bare :root default; dark overrides.
+     Accent = Hufflepuff gold (also Tharinda's README brand amber).
+     Dark theme = near-black + gold = house colours, worn quietly.
+     ============================================================ */
+  :root{
+    --bg:#f7f8fa;
+    --bg-elev:rgba(15,23,42,0.035);
+    --border:rgba(15,23,42,0.10);
+    --border-hover:rgba(15,23,42,0.18);
+    --text-strong:#0f172a;   /* headings */
+    --text:#334155;          /* body */
+    --muted:#475569;         /* secondary */
+    --faint:#5b6b82;         /* dates / meta */
+    --accent:#a24d10;        /* links / active — AA on light bg */
+    --accent-soft:rgba(188,91,18,0.10);
+    --spotlight:rgba(188,91,18,0.06);
+    --selection:rgba(188,91,18,0.16);
+    --shadow:0 12px 30px -12px rgba(15,23,42,0.18);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0d1424;
+      --bg-elev:rgba(148,163,184,0.055);
+      --border:rgba(148,163,184,0.14);
+      --border-hover:rgba(148,163,184,0.28);
+      --text-strong:#e8edf5;
+      --text:#c3cddc;
+      --muted:#9fb0c6;
+      --faint:#889db6;
+      --accent:#eeb63c;                       /* Hufflepuff gold */
+      --accent-soft:rgba(238,182,60,0.14);
+      --spotlight:rgba(238,182,60,0.08);      /* Lumos wandlight */
+      --selection:rgba(238,182,60,0.22);
+      --shadow:0 18px 40px -18px rgba(0,0,0,0.6);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0d1424;
+    --bg-elev:rgba(148,163,184,0.055);
+    --border:rgba(148,163,184,0.14);
+    --border-hover:rgba(148,163,184,0.28);
+    --text-strong:#e8edf5;
+    --text:#c3cddc;
+    --muted:#9fb0c6;
+    --faint:#889db6;
+    --accent:#eeb63c;                       /* Hufflepuff gold */
+    --accent-soft:rgba(238,182,60,0.14);
+    --spotlight:rgba(238,182,60,0.08);      /* Lumos wandlight */
+    --selection:rgba(238,182,60,0.22);
+    --shadow:0 18px 40px -18px rgba(0,0,0,0.6);
+  }
+
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    letter-spacing:-0.006em;
+  }
+  ::selection{background:var(--selection)}
+  a{color:inherit;text-decoration:none}
+
+  /* Cursor spotlight — fixed, follows pointer, sits under content */
+  .spotlight{
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(650px circle at var(--mx,50%) var(--my,0%),var(--spotlight),transparent 42%);
+    transition:background .12s ease-out;
+  }
+  @media (hover:none){ .spotlight{display:none} }
+  @media (prefers-reduced-motion:reduce){ .spotlight{transition:none} }
+
+  /* ---------- Layout ---------- */
+  .wrap{
+    position:relative;z-index:1;
+    max-width:1180px;margin:0 auto;
+    padding:0 24px;
+  }
+  @media (min-width:1024px){
+    .wrap{display:grid;grid-template-columns:minmax(0,44%) minmax(0,56%);gap:56px;padding:0 40px}
+  }
+
+  /* ---------- Left / sticky column ---------- */
+  .left{
+    display:flex;flex-direction:column;
+    padding:64px 0 32px;
+  }
+  @media (min-width:1024px){
+    .left{
+      position:sticky;top:0;height:100vh;
+      max-height:100vh;padding:96px 0;
+    }
+  }
+  .brand h1{
+    margin:0;
+    font-size:clamp(2.4rem,5vw,3rem);
+    line-height:1.05;
+    font-weight:700;
+    letter-spacing:-0.03em;
+    color:var(--text-strong);
+  }
+  .brand h2{
+    margin:12px 0 0;
+    font-size:clamp(1.05rem,2.4vw,1.25rem);
+    font-weight:600;
+    color:var(--text-strong);
+  }
+  .brand .tagline{
+    margin:16px 0 0;
+    max-width:34ch;
+    color:var(--muted);
+    font-size:1rem;
+  }
+
+  /* Desktop nav (scroll-spy) */
+  nav.side{margin-top:56px;display:none}
+  @media (min-width:1024px){ nav.side{display:block} }
+  nav.side ul{list-style:none;margin:0;padding:0}
+  nav.side li{margin:0}
+  nav.side a{
+    display:flex;align-items:center;gap:16px;
+    padding:12px 0;
+    font-size:.78rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--faint);
+    transition:color .2s ease;
+  }
+  nav.side .line{
+    display:block;height:1px;width:28px;background:var(--faint);
+    transition:width .2s ease,background-color .2s ease;
+  }
+  nav.side a:hover,nav.side a:focus-visible{color:var(--text-strong)}
+  nav.side a:hover .line,nav.side a:focus-visible .line{width:44px;background:var(--text-strong)}
+  nav.side a.active{color:var(--text-strong)}
+  nav.side a.active .line{width:56px;background:var(--accent)}
+
+  .left-bottom{margin-top:auto;padding-top:40px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  @media (max-width:1023px){ .left-bottom{margin-top:36px} }
+
+  ul.social{list-style:none;display:flex;gap:20px;margin:0;padding:0;align-items:center}
+  ul.social a{
+    display:inline-flex;color:var(--muted);
+    transition:color .2s ease,transform .2s ease;
+  }
+  ul.social a:hover,ul.social a:focus-visible{color:var(--accent);transform:translateY(-3px)}
+  ul.social svg{width:22px;height:22px;display:block}
+
+  /* Theme toggle — label names the ACTION, not current state */
+  #theme-toggle{
+    display:inline-flex;align-items:center;gap:8px;
+    background:transparent;border:1px solid var(--border);
+    color:var(--muted);
+    border-radius:999px;padding:7px 13px;cursor:pointer;
+    font:inherit;font-size:.8rem;font-weight:600;letter-spacing:0.01em;
+    transition:color .2s ease,border-color .2s ease,background-color .2s ease;
+  }
+  #theme-toggle:hover,#theme-toggle:focus-visible{color:var(--accent);border-color:var(--border-hover);background:var(--accent-soft)}
+  #theme-icon{font-size:.95rem;line-height:1}
+
+  /* ---------- Right / content column ---------- */
+  .right{padding:64px 0 96px}
+  @media (min-width:1024px){ .right{padding:96px 0} }
+
+  section{margin-bottom:88px;scroll-margin-top:24px}
+  section:last-of-type{margin-bottom:56px}
+
+  /* Sticky mobile section labels (nav is hidden on mobile) */
+  .section-label{
+    position:sticky;top:0;z-index:5;
+    margin:0 -24px 24px;padding:14px 24px;
+    background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    font-size:.78rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--text-strong);
+  }
+  @media (min-width:1024px){ .section-label{display:none} }
+
+  .prose p{margin:0 0 16px;color:var(--text)}
+  .prose p:last-child{margin-bottom:0}
+  .prose strong{color:var(--text-strong);font-weight:600}
+  .prose a.inline{
+    color:var(--accent);font-weight:600;
+    box-shadow:inset 0 -1px 0 0 var(--accent-soft);
+    transition:box-shadow .2s ease;
+  }
+  .prose a.inline:hover{box-shadow:inset 0 -2px 0 0 var(--accent)}
+
+  /* ---------- Experience / project cards ---------- */
+  .list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .list:hover .card:not(:hover){opacity:.55}
+  @media (prefers-reduced-motion:reduce){ .list:hover .card:not(:hover){opacity:1} }
+
+  .card{
+    position:relative;display:block;
+    border-radius:14px;
+    padding:22px;
+    border:1px solid transparent;
+    transition:opacity .25s ease,border-color .25s ease,background-color .25s ease,transform .25s ease,box-shadow .25s ease;
+  }
+  @media (min-width:1024px){
+    .card{display:grid;grid-template-columns:132px 1fr;gap:18px;padding:22px 22px 22px 18px}
+  }
+  .card:hover{
+    background:var(--bg-elev);border-color:var(--border);
+    box-shadow:var(--shadow);
+    transform:translateY(-2px);
+  }
+  .card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+  .card .when{
+    display:none;                 /* desktop date column — hidden on mobile */
+    color:var(--faint);
+    font-size:.72rem;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;
+    padding-top:3px;white-space:nowrap;
+  }
+  .card .role{
+    margin:0;font-size:1.02rem;font-weight:600;color:var(--text-strong);
+    display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px;
+  }
+  a.card .role .headline{transition:color .2s ease}
+  a.card:hover .role .headline,a.card:focus-visible .role .headline{color:var(--accent)}
+  .card .at{color:var(--muted);font-weight:500}
+  .card .arrow{display:inline-block;transition:transform .2s ease;color:var(--accent)}
+  a.card:hover .arrow{transform:translate(3px,-3px)}
+  .card .desc{margin:9px 0 0;color:var(--muted);font-size:.94rem}
+  .card .when.mobile{display:block;margin-bottom:8px}
+  /* desktop: show the date column, hide the inline mobile date (declared
+     after the base .card .when{display:none} so source order wins) */
+  @media (min-width:1024px){
+    .card .when{display:block}
+    .card .when.mobile{display:none}
+  }
+
+  .tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0}
+  .tags li{
+    font-size:.72rem;font-weight:600;letter-spacing:0.02em;
+    color:var(--accent);background:var(--accent-soft);
+    padding:5px 11px;border-radius:999px;line-height:1;
+  }
+
+  .more{
+    display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:0 4px;
+    color:var(--text-strong);font-weight:600;font-size:.95rem;
+  }
+  .more .arrow{color:var(--accent)}
+  .more:hover .arrow{transform:translate(3px,-3px)}
+
+  footer.note{color:var(--faint);font-size:.86rem;max-width:52ch;line-height:1.7}
+  footer.note a{color:var(--muted);box-shadow:inset 0 -1px 0 0 var(--border-hover)}
+  footer.note a:hover{color:var(--accent)}
+
+  .flag{
+    display:inline-block;margin-left:6px;padding:1px 7px;border-radius:6px;
+    font-size:.62rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;vertical-align:middle;
+    color:var(--accent);border:1px dashed var(--accent);opacity:.9;
+  }
+
+  /* Role progression sub-line + publication marker */
+  .role-sub{margin:3px 0 0;color:var(--faint);font-size:.8rem;font-weight:500}
+  .pub{
+    display:inline-flex;align-items:center;gap:5px;
+    color:var(--accent);font-weight:600;font-size:.74rem;white-space:nowrap;
+  }
+
+  /* Hufflepuff nod (footer) + Lumos/Nox toast — the subtle House twist */
+  .house{
+    display:flex;align-items:center;gap:9px;margin-top:20px;
+    color:var(--faint);font-size:.68rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;
+    cursor:default;user-select:none;
+  }
+  .scarf{display:inline-flex;flex-direction:column;gap:2px;width:22px}
+  .scarf i{display:block;height:3px;border-radius:2px}
+  .scarf i:nth-child(odd){background:var(--accent)}
+  .scarf i:nth-child(even){background:var(--faint);opacity:.55}
+  .toast{
+    position:fixed;left:50%;bottom:34px;transform:translate(-50%,10px);
+    z-index:60;pointer-events:none;
+    background:var(--accent-soft);color:var(--accent);
+    border:1px solid var(--accent);border-radius:999px;
+    padding:8px 18px;font-size:.85rem;font-weight:700;letter-spacing:0.06em;
+    box-shadow:var(--shadow);
+    opacity:0;transition:opacity .28s ease,transform .28s ease;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-reduced-motion:reduce){ .toast{transition:opacity .01s ease} }
+
+  .skip{position:absolute;left:-9999px;top:0}
+  .skip:focus{left:16px;top:16px;z-index:50;background:var(--bg);color:var(--text-strong);padding:10px 14px;border-radius:8px;border:1px solid var(--border-hover)}
+</style>
 </head>
-<body id='top'>
-<section id='intro'>
-  <div class='intro-overlay'></div>
-  <div class='intro-content'>
-    <div class='row'>
-      <div class='col-twelve'>
-        <h5 class='pb-3'>Hello, World!</h5>
-        <h1 class='pb-2'>I am Tharinda.</h1>
-        <p class='intro-position'><span>Software Engineer</span></p>
-        <a class='button stroke' download href='files/tharinda_rajapaksha_cv.pdf' title='Download CV'>Download CV</a>
-      </div>
+<body>
+<a href="#about" class="skip">Skip to content</a>
+<div class="spotlight" id="spotlight" aria-hidden="true"></div>
+
+<div class="wrap">
+  <!-- ============ LEFT ============ -->
+  <header class="left">
+    <div class="brand">
+      <h1>Tharinda</h1>
+      <h2>Lead Software Engineer</h2>
+      <p class="tagline">I build reliable software &mdash; and lead the teams that ship it.</p>
     </div>
-  </div>
-  <ul class='intro-social'>
-    <li><a href='https://www.linkedin.com/in/tharinda-rajapaksha' target='_blank' title='LinkedIn'><i
-      class='fa fa-linkedin'></i></a></li>
-    <li><a href='https://github.com/TharindaNimnajith' target='_blank' title='GitHub'><i class='fa fa-github'></i></a>
-    </li>
-    <li><a href='https://tharindarajapaksha.blogspot.com' target='_blank' title='Blogger'><i class='fa fa-rss'></i></a>
-    </li>
-    <li><a href='mailto:tharindarajapakshe@y7mail.com' target='_blank' title='tharindarajapakshe@y7mail.com'><i
-      class='fa fa-envelope'></i></a></li>
-    <li><a href='tel:+94712089046' title='+94712089046'><i class='fa fa-phone'></i></a></li>
-  </ul>
-</section>
-<div id='preloader'>
-  <div id='loader'></div>
+
+    <nav class="side" aria-label="Section navigation">
+      <ul>
+        <li><a href="#about" data-nav="about"><span class="line"></span><span>About</span></a></li>
+        <li><a href="#experience" data-nav="experience"><span class="line"></span><span>Experience</span></a></li>
+        <li><a href="#projects" data-nav="projects"><span class="line"></span><span>Projects</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="left-bottom">
+      <ul class="social">
+        <li><a href="https://github.com/TharindaNimnajith" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 1.7 2.6 1.2 3.3.9.1-.7.4-1.2.7-1.5-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17 5 18 5.3 18 5.3c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5Z"/></svg>
+        </a></li>
+        <li><a href="https://www.linkedin.com/in/tharinda-rajapaksha" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33 0-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14ZM7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.8 0 0 .78 0 1.75v20.5C0 23.2.8 24 1.77 24h20.45c.98 0 1.78-.8 1.78-1.75V1.75C24 .78 23.2 0 22.22 0Z"/></svg>
+        </a></li>
+        <li><a href="mailto:tharindarajapakshe@y7mail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg>
+        </a></li>
+      </ul>
+
+      <button id="theme-toggle" type="button">
+        <span id="theme-icon">&#9790;</span><span id="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ RIGHT ============ -->
+  <main class="right">
+    <!-- ABOUT -->
+    <section id="about" aria-labelledby="about-label">
+      <h2 class="section-label" id="about-label">About</h2>
+      <div class="prose">
+        <p>I'm a <strong>Lead Software Engineer at Altrium</strong>, where I build software and lead the team that ships it. I care most about systems that are simple to reason about, safe to change, and pleasant to hand to whoever comes next.</p>
+        <p>My path ran the usual way round. I started deep in code &mdash; full-stack web apps and a cross-platform mobile product &mdash; then grew into architecture and, eventually, leading people. These days I move between setting technical direction and the day-to-day of helping a team do its best work.</p>
+        <p>I'm comfortable across the roles a growing team actually needs: hands-on engineering, architecture, mentoring, and the planning that keeps delivery honest. Away from the editor, you'll usually find me at a chessboard.</p>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" aria-labelledby="exp-label">
+      <h2 class="section-label" id="exp-label">Experience</h2>
+      <ol class="list">
+        <li>
+          <a class="card" href="https://altrium.io" target="_blank" rel="noopener">
+            <span class="when">2023 &mdash; Now</span>
+            <div>
+              <span class="when mobile">2023 &mdash; Now</span>
+              <p class="role"><span class="headline">Lead Software Engineer <span class="at">&middot; Altrium</span></span><span class="arrow" aria-hidden="true">&#8599;</span></p>
+              <p class="role-sub">Previously Associate Lead &middot; Senior Software Engineer</p>
+              <p class="desc">Lead a team building enterprise software &mdash; setting technical direction, reviewing architecture and code, and growing engineers, while still shipping alongside them.</p>
+              <ul class="tags"><li>Java</li><li>Spring Boot</li><li>C#</li><li>.NET</li><li>TypeScript</li><li>React</li></ul>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="https://www.lseg.com" target="_blank" rel="noopener">
+            <span class="when">2021 &mdash; 2023</span>
+            <div>
+              <span class="when mobile">2021 &mdash; 2023</span>
+              <p class="role"><span class="headline">Software Engineer <span class="at">&middot; London Stock Exchange Group</span></span><span class="arrow" aria-hidden="true">&#8599;</span></p>
+              <p class="desc">Engineered software within LSEG's global financial-markets technology organisation, working across a large, distributed engineering team.</p>
+              <ul class="tags"><li>Java</li><li>Spring Boot</li><li>Microservices</li></ul>
+            </div>
+          </a>
+        </li>
+        <li>
+          <div class="card">
+            <span class="when">2021</span>
+            <div>
+              <span class="when mobile">2021</span>
+              <p class="role"><span class="headline">Software Engineer, Contract <span class="at">&middot; Cube360</span></span></p>
+              <p class="desc">Built <strong>ViralPool</strong> from the ground up &mdash; a cross-platform mobile app for planning and running social-media advertising campaigns.</p>
+              <ul class="tags"><li>React Native</li><li>Expo</li><li>JavaScript</li></ul>
+            </div>
+          </div>
+        </li>
+        <li>
+          <div class="card">
+            <span class="when">2020 &mdash; 2021</span>
+            <div>
+              <span class="when mobile">2020 &mdash; 2021</span>
+              <p class="role"><span class="headline">Software Engineer, Part-time <span class="at">&middot; Vertex</span></span></p>
+              <p class="desc">Shaped the early stages of several products &mdash; hotel, restaurant, and inventory management systems &mdash; from requirements through initial build.</p>
+              <ul class="tags"><li>JavaScript</li><li>React</li><li>Node.js</li></ul>
+            </div>
+          </div>
+        </li>
+        <li>
+          <a class="card" href="https://www.ifs.com" target="_blank" rel="noopener">
+            <span class="when">2019 &mdash; 2020</span>
+            <div>
+              <span class="when mobile">2019 &mdash; 2020</span>
+              <p class="role"><span class="headline">Trainee Software Developer <span class="at">&middot; IFS R&amp;D International</span></span><span class="arrow" aria-hidden="true">&#8599;</span></p>
+              <p class="desc">Interned with the Contract Management team in the Project-Based Solutions group, contributing to a large-scale enterprise product.</p>
+              <ul class="tags"><li>Enterprise software</li><li>SQL</li></ul>
+            </div>
+          </a>
+        </li>
+      </ol>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" aria-labelledby="proj-label">
+      <h2 class="section-label" id="proj-label">Projects</h2>
+      <ol class="list">
+        <li>
+          <a class="card" href="https://ieeexplore.ieee.org/document/9774785/" target="_blank" rel="noopener">
+            <span class="when">Research</span>
+            <div>
+              <span class="when mobile">Research</span>
+              <p class="role"><span class="headline">English Buddy</span><span class="arrow" aria-hidden="true">&#8599;</span></p>
+              <p class="role-sub"><span class="pub">Published &middot; IEEE Xplore</span></p>
+              <p class="desc">A smart e-learning platform that helps non-native speakers practise English. It uses deep learning and NLP to evaluate free-text answers automatically, scoring how close a student's response is to a model answer by semantic similarity &mdash; my final-year research at SLIIT, selected to represent the faculty at NBQSA 2021.</p>
+              <ul class="tags"><li>Python</li><li>NLP</li><li>Deep Learning</li><li>React</li><li>Node.js</li></ul>
+            </div>
+          </a>
+        </li>
+        <li>
+          <div class="card">
+            <span class="when">Product</span>
+            <div>
+              <span class="when mobile">Product</span>
+              <p class="role"><span class="headline">ViralPool</span></p>
+              <p class="desc">A cross-platform mobile app for managing social-media ad campaigns end to end, built with React Native and Expo at Cube360.</p>
+              <ul class="tags"><li>React Native</li><li>Expo</li></ul>
+            </div>
+          </div>
+        </li>
+      </ol>
+      <a class="more" href="https://github.com/TharindaNimnajith" target="_blank" rel="noopener">
+        More on GitHub <span class="arrow" aria-hidden="true">&#8599;</span>
+      </a>
+    </section>
+
+    <footer class="note">
+      Designed and built by Tharinda in vanilla HTML, CSS, and JavaScript &mdash; no frameworks &mdash; and deployed on
+      <a href="https://pages.github.com" target="_blank" rel="noopener">GitHub Pages</a>.
+      A living page; last shaped in 2026.
+      <span class="house" title="Try typing: lumos / nox">
+        <span class="scarf" aria-hidden="true"><i></i><i></i><i></i></span>Hufflepuff
+      </span>
+    </footer>
+  </main>
 </div>
-<script src='js/jquery-2.1.3.min.js'></script>
-<script src='js/plugins.js'></script>
-<script src='js/main.js'></script>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- Theme toggle: button names the ACTION, not the state ---------- */
+  var KEY='tharinda-portfolio-theme';
+  var root=document.documentElement;
+  var btn=document.getElementById('theme-toggle');
+  var icon=document.getElementById('theme-icon');
+  var label=document.getElementById('theme-label');
+  var mq=window.matchMedia('(prefers-color-scheme: dark)');
+
+  function paint(t){
+    root.setAttribute('data-theme',t);
+    var next = t==='dark' ? 'light' : 'dark';        // offer the theme we're NOT in
+    icon.textContent  = next==='dark' ? '\u263E' : '\u2600';   // moon / sun — escaped, charset-proof
+    label.textContent = next==='dark' ? 'Dark' : 'Light';
+    btn.setAttribute('aria-label','Switch to '+next+' theme');
+    btn.setAttribute('title','Switch to '+next+' theme');
+  }
+  var stored=null; try{ stored=localStorage.getItem(KEY); }catch(e){}
+  paint(stored || (mq.matches ? 'dark' : 'light'));
+
+  btn.addEventListener('click',function(){
+    var next = root.getAttribute('data-theme')==='dark' ? 'light' : 'dark';
+    paint(next);
+    try{ localStorage.setItem(KEY,next); }catch(e){}
+  });
+  mq.addEventListener('change',function(e){
+    var s=null; try{ s=localStorage.getItem(KEY); }catch(err){}
+    if(!s) paint(e.matches ? 'dark' : 'light');
+  });
+
+  /* ---------- Cursor spotlight ---------- */
+  var spot=document.getElementById('spotlight');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(spot && !reduce && !window.matchMedia('(hover:none)').matches){
+    var raf=null,lx=50,ly=0;
+    window.addEventListener('pointermove',function(e){
+      lx=(e.clientX/window.innerWidth)*100;
+      ly=(e.clientY/window.innerHeight)*100;
+      if(raf) return;
+      raf=requestAnimationFrame(function(){
+        spot.style.setProperty('--mx',lx+'%');
+        spot.style.setProperty('--my',ly+'%');
+        raf=null;
+      });
+    },{passive:true});
+  }
+
+  /* ---------- Scroll-spy nav ---------- */
+  var links={};
+  Array.prototype.forEach.call(document.querySelectorAll('nav.side a'),function(a){
+    links[a.getAttribute('data-nav')]=a;
+  });
+  var sections=document.querySelectorAll('main section[id]');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        var a=links[en.target.id];
+        if(!a) return;
+        if(en.isIntersecting){
+          Object.keys(links).forEach(function(k){ links[k].classList.remove('active'); });
+          a.classList.add('active');
+        }
+      });
+    },{rootMargin:'-45% 0px -50% 0px',threshold:0});
+    sections.forEach(function(s){ io.observe(s); });
+  }
+
+  /* ---------- Lumos / Nox — a quiet House easter egg ----------
+     Type "lumos" anywhere for light, "nox" for dark. Nothing on
+     screen until you find it; invisible to everyone who doesn't. */
+  var toast=document.createElement('div');
+  toast.className='toast';
+  toast.setAttribute('aria-live','polite');
+  document.body.appendChild(toast);
+  var toastTimer=null;
+  function whisper(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){ toast.classList.remove('show'); },1400);
+  }
+  var buf='';
+  var spells={ lumos:'light', nox:'dark' };
+  window.addEventListener('keydown',function(e){
+    var t=e.target;
+    if(t && (t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable)) return;
+    if(e.metaKey||e.ctrlKey||e.altKey) return;
+    if(!e.key || e.key.length!==1 || !/[a-z]/i.test(e.key)) return;
+    buf=(buf+e.key.toLowerCase()).slice(-5);
+    Object.keys(spells).forEach(function(word){
+      if(buf.slice(-word.length)===word){
+        paint(spells[word]);
+        try{ localStorage.setItem(KEY,spells[word]); }catch(err){}
+        whisper(word==='lumos' ? '\u2600 Lumos' : '\u263E Nox');
+        buf='';
+      }
+    });
+  });
+})();
+</script>
 </body>
 </html>
