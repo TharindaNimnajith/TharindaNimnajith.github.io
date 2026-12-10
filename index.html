@@ -157,7 +157,9 @@
   nav.side a.active{color:var(--text-strong)}
   nav.side a.active .line{width:56px;background:var(--accent)}
 
-  .left-bottom{margin-top:auto;padding-top:40px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  @media (min-width:1024px){ .brand-top{max-width:21rem} }
+  .left-bottom{margin-top:auto;padding-top:40px;display:flex;align-items:center;gap:16px}
   @media (max-width:1023px){ .left-bottom{margin-top:36px} }
 
   ul.social{list-style:none;display:flex;gap:20px;margin:0;padding:0;align-items:center}
@@ -286,16 +288,7 @@
     color:var(--accent);font-weight:600;font-size:.74rem;white-space:nowrap;
   }
 
-  /* Hufflepuff nod (footer) + Lumos/Nox toast — the subtle House twist */
-  .house{
-    display:flex;align-items:center;gap:9px;margin-top:20px;
-    color:var(--faint);font-size:.68rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;
-    cursor:default;user-select:none;
-  }
-  .scarf{display:inline-flex;flex-direction:column;gap:2px;width:22px}
-  .scarf i{display:block;height:3px;border-radius:2px}
-  .scarf i:nth-child(odd){background:var(--accent)}
-  .scarf i:nth-child(even){background:var(--faint);opacity:.55}
+  /* Lumos/Nox toast (easter egg) */
   .toast{
     position:fixed;left:50%;bottom:34px;transform:translate(-50%,10px);
     z-index:60;pointer-events:none;
@@ -320,7 +313,12 @@
   <!-- ============ LEFT ============ -->
   <header class="left">
     <div class="brand">
-      <h1>Tharinda</h1>
+      <div class="brand-top">
+        <h1>Tharinda</h1>
+        <button id="theme-toggle" type="button">
+          <span id="theme-icon">&#9790;</span><span id="theme-label">Dark</span>
+        </button>
+      </div>
       <h2>Lead Software Engineer</h2>
       <p class="tagline">I build reliable software &mdash; and lead the teams that ship it.</p>
     </div>
@@ -345,10 +343,6 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg>
         </a></li>
       </ul>
-
-      <button id="theme-toggle" type="button">
-        <span id="theme-icon">&#9790;</span><span id="theme-label">Dark</span>
-      </button>
     </div>
   </header>
 
@@ -392,15 +386,15 @@
           </a>
         </li>
         <li>
-          <div class="card">
+          <a class="card" href="https://www.linkedin.com/company/cube360global" target="_blank" rel="noopener">
             <span class="when">2020 &mdash; 2021</span>
             <div>
               <span class="when mobile">2020 &mdash; 2021</span>
-              <p class="role"><span class="headline">Software Engineer <span class="at">&middot; Cube360</span></span></p>
+              <p class="role"><span class="headline">Software Engineer <span class="at">&middot; <span class="nw">Cube360<span class="arrow" aria-hidden="true">&#8599;</span></span></span></span></p>
               <p class="desc">Built <strong>Viral Pool</strong>, a cross-platform mobile app for managing digital-marketing campaigns, and worked across the full life cycle &mdash; from requirements and UI/UX design to deployment &mdash; on point-of-sale, hotel, restaurant, inventory, and identity management systems and the MyTextBook e-learning platform.</p>
               <ul class="tags"><li>C#</li><li>.NET Core</li><li>React</li><li>React Native</li><li>Angular</li><li>Azure</li></ul>
             </div>
-          </div>
+          </a>
         </li>
         <li>
           <a class="card" href="https://www.ifs.com" target="_blank" rel="noopener">
@@ -456,9 +450,6 @@
       Designed and built by Tharinda in vanilla HTML, CSS, and JavaScript &mdash; no frameworks &mdash; and deployed on
       <a href="https://pages.github.com" target="_blank" rel="noopener">GitHub Pages</a>.
       A living page; last shaped in 2026.
-      <span class="house" title="Try typing: lumos / nox">
-        <span class="scarf" aria-hidden="true"><i></i><i></i><i></i></span>Hufflepuff
-      </span>
     </footer>
   </main>
 </div>
